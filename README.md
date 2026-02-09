@@ -1,52 +1,44 @@
-# agent-template
+# Hospital Asset Maintenance (Kamphaeng Saen Hospital)
 
-A standardized project template for AI-agent-driven development. Clone or reference this repository when starting a new project to inherit consistent environment, security, and workflow conventions.
+ระบบบริหารจัดการและแจ้งซ่อมทรัพย์สินอัจฉริยะสำหรับโรงพยาบาลกำแพงแสน พัฒนาบนโครงสร้าง Odoo 18 และเชื่อมต่อกับ LINE Messaging API
 
-## Quick Start
+## 🛠 มาตรฐานการพัฒนา (Development Standards)
 
-1. Clone this template:
-   ```bash
-   git clone https://github.com/monthop-gmail/agent-template.git <project-name>
-   cd <project-name>
-   ```
+* **OS:** ต้องรันผ่าน **WSL (Debian)** เท่านั้น
+* **Containerization:** บริการทั้งหมดรันผ่าน **Docker Compose**
+* **Security:** ห้าม Commit ไฟล์ `.env` หรือ API Token ขึ้น GitHub โดยเด็ดขาด
 
-2. Copy the environment file:
-   ```bash
-   cp .env.example .env
-   ```
+## 🚀 ขั้นตอนการติดตั้ง (Setup Instructions)
 
-3. Start services:
-   ```bash
-   docker-compose up -d
-   ```
+1. **เตรียมไฟล์ Environment:**
+คัดลอกไฟล์ตัวอย่างและตั้งค่า Key ต่างๆ (เช่น LINE Token, ฐานข้อมูล):
+```bash
+cp .env.example .env
+```
 
-> **Note:** All commands must be run inside **WSL (Debian)**.
+2. **เริ่มต้นระบบด้วย Docker Compose:**
+รันคำสั่งนี้ภายใน WSL (Debian):
+```bash
+docker-compose up -d --build
+```
 
-## The Master Prompt
+3. **การเข้าใช้งาน:**
+* **Odoo 18:** [http://localhost:8069](http://localhost:8069)
+* **LINE Gateway (Webhook):** [http://localhost:5000/callback](http://localhost:5000/callback) (ต้องทำ Port Forwarding หรือใช้ ngrok เพื่อรับค่าจาก LINE)
 
-เมื่อต้องการเริ่มโปรเจกต์ใหม่ ให้สั่ง AI Agent ด้วย prompt นี้:
+## 📂 โครงสร้างโปรเจกต์ (Project Structure)
 
-> ไปที่ `https://github.com/monthop-gmail/agent-template` แล้วใช้โครงสร้างนี้เริ่มต้นโปรเจกต์ใหม่ชื่อ **[ชื่อโปรเจกต์]** โดยต้องรันทุกอย่างผ่าน Docker Compose และ WSL (Debian) เท่านั้น พร้อมทั้งรักษามาตรฐานความปลอดภัยตามที่ระบุใน AGENTS.md
+* `src/hospital_maint_module/`: โมเดลและหน้าจอจัดการทรัพย์สินใน Odoo
+* `src/hospital_maint_module/scripts/`: สคริปต์ Python สำหรับเชื่อมต่อ LINE Messaging API
+* `Dockerfile.gateway`: ไฟล์สร้าง Container สำหรับระบบ Webhook
 
-Prompt นี้ใช้ได้กับทุก Agent — Claude Code, Codex, Gemini CLI, Cursor, Antigravity — เพื่อให้ทุกตัวเริ่มงานจากมาตรฐานเดียวกัน
+## 🔒 กฎความปลอดภัยและการ Commit (Git Workflow)
 
-## What's Included
+* ใช้ **Conventional Commits** เช่น `feat:`, `fix:`, `docs:`
+* ก่อนทำการ Commit ต้องรัน `git status` เพื่อตรวจสอบว่าไม่มีความลับหลุดเข้าไปใน Stage
+* อัปเดต `README.md` และ `.env.example` ทุกครั้งหากมีการเปลี่ยนแปลงโครงสร้างระบบ
 
-| File | For Agent | Purpose |
-|---|---|---|
-| `CLAUDE.md` | Claude Code | Project rules & context |
-| `AGENTS.md` | Codex / OpenCode | Project rules & context |
-| `GEMINI.md` | Gemini CLI | Project rules & context |
-| `.cursorrules` | Cursor | Project rules & context |
-| `.agent/skills/workflow.md` | Antigravity | Workflow rules |
-| `.codexignore` | Codex | File ignore patterns |
-| `docker-compose.yml` | All | Service definitions |
-| `.env.example` | All | Environment variable template |
-| `.gitignore` | All | Sensitive file protection |
+---
 
-## Conventions
-
-- **Containerization:** All services run via `docker-compose.yml`.
-- **Commits:** Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, etc.).
-- **Secrets:** Never commit `.env`. Keep `.env.example` in sync.
-- **Docs:** Update this README when project behavior changes.
+**สถานะปัจจุบัน:**
+โครงสร้างพื้นฐาน กฎระเบียบ และคู่มือการติดตั้งเสร็จสมบูรณ์ตามแผนที่วางไว้ใน Chat 1-11

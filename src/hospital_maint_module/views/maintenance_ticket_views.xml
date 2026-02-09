@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hospital_maintenance_ticket_tree" model="ir.ui.view">
+        <field name="name">hospital.maintenance.ticket.tree</field>
+        <field name="model">hospital.maintenance.ticket</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'draft'" decoration-warning="state == 'in_progress'" decoration-success="state == 'repaired'">
+                <field name="name"/>
+                <field name="asset_id"/>
+                <field name="asset_code"/>
+                <field name="reporter_name"/>
+                <field name="priority" widget="priority"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'in_progress'" decoration-success="state == 'repaired'"/>
+                <field name="date_reported"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hospital_maintenance_ticket_form" model="ir.ui.view">
+        <field name="name">hospital.maintenance.ticket.form</field>
+        <field name="model">hospital.maintenance.ticket</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_in_progress" string="เริ่มดำเนินการ" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" string="ซ่อมเสร็จสิ้น" type="object" class="btn-success" invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" string="ยกเลิก" type="object" invisible="state in ('repaired', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,repaired"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="asset_id"/>
+                            <field name="asset_code"/>
+                            <field name="reporter_name"/>
+                        </group>
+                        <group>
+                            <field name="priority" widget="priority"/>
+                            <field name="date_reported"/>
+                            <field name="date_finished" invisible="state != 'repaired'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="รายละเอียดอาการเสีย">
+                            <field name="description" placeholder="ระบุรายละเอียดอาการเสียที่พบ..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hospital_maintenance_ticket" model="ir.actions.act_window">
+        <field name="name">รายการแจ้งซ่อม</field>
+        <field name="res_model">hospital.maintenance.ticket</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_hospital_maintenance_ticket" name="แจ้งซ่อม" parent="menu_hospital_maint_root" action="action_hospital_maintenance_ticket" sequence="20"/>
+</odoo>

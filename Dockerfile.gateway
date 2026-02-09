@@ -1,0 +1,18 @@
+# ใช้ Python Image พื้นฐาน
+FROM python:3.10-slim
+
+# ตั้งค่า Working Directory ตามมาตรฐานใน AGENTS.md
+WORKDIR /app
+
+# ติดตั้ง dependencies ที่จำเป็น
+COPY src/hospital_maint_module/scripts/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# คัดลอกโค้ดจากโฟลเดอร์ scripts
+COPY src/hospital_maint_module/scripts/line_handler.py .
+
+# กำหนด Port สำหรับ Webhook ตามที่ระบุใน docker-compose.yml
+EXPOSE 5000
+
+# รันแแอปพลิเคชัน
+CMD ["python", "line_handler.py"]

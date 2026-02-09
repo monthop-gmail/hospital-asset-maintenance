@@ -9,7 +9,7 @@ settings.local.json
 
 # --- Docker ---
 .docker/
-data/
+/data/
 db_data/
 
 # --- System & Logs ---

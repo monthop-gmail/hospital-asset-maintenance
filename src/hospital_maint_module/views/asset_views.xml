@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hospital_asset_tree" model="ir.ui.view">
+        <field name="name">hospital.asset.tree</field>
+        <field name="model">hospital.asset</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="asset_code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="status"/>
+                <field name="location"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hospital_asset" model="ir.actions.act_window">
+        <field name="name">ทรัพย์สินโรงพยาบาล</field>
+        <field name="res_model">hospital.asset</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_hospital_maint_root" name="แจ้งซ่อม KPS" sequence="10"/>
+    <menuitem id="menu_hospital_asset" name="รายการทรัพย์สิน" parent="menu_hospital_maint_root" action="action_hospital_asset" sequence="10"/>
+</odoo>

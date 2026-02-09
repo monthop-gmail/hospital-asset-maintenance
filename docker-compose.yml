@@ -1,13 +1,50 @@
 services:
-  app:
-    build: .
-    volumes:
-      - .:/app
+  db:
+    image: postgres:15
     environment:
-      - NODE_ENV=development
+      - POSTGRES_DB=odoo
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo_pass_kps
+    networks:
+      - internal_network
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:18.0
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    volumes:
+      - ./src/hospital_maint_module:/mnt/extra-addons/hospital_maint_module
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo_pass_kps
+    command: odoo -d odoo -i base,base_setup,hospital_maint_module --db_host=db --db_user=odoo --db_password=odoo_pass_kps --db_port=5432
+    networks:
+      - internal_network
+
+  line-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    environment:
+      - LINE_CHANNEL_ACCESS_TOKEN=${LINE_CHANNEL_ACCESS_TOKEN}
+      - LINE_CHANNEL_SECRET=${LINE_CHANNEL_SECRET}
+      - ODOO_URL=http://odoo:8069
+      - ODOO_DB=odoo
+      - ODOO_USER=admin
+      - ODOO_PASSWORD=admin_password
+    ports:
+      - "5000:5000"
     networks:
       - internal_network
 
 networks:
   internal_network:
     driver: bridge
+
+volumes:
+  db_data:
