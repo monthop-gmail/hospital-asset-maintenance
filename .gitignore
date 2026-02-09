@@ -1,0 +1,24 @@
+# --- AI Agent & Environment ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+settings.local.json
+
+# --- Docker ---
+.docker/
+data/
+db_data/
+
+# --- System & Logs ---
+node_modules/
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
+
+# --- Agent Specific ---
+.claude/memory.md
+.cursor/

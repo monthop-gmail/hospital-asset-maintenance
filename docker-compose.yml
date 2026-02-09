@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    volumes:
+      - .:/app
+    environment:
+      - NODE_ENV=development
+    networks:
+      - internal_network
+
+networks:
+  internal_network:
+    driver: bridge

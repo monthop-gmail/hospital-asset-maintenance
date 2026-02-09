@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+settings.local.json
+.docker/
+data/
+db_data/
+node_modules/
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db

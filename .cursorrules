@@ -1,0 +1,5 @@
+{
+  "instruction": "All development happens in Docker + WSL (Debian). Always check for .env.example before creating a .env file. Update README.md before pushing to github.com/monthop-gmail.",
+  "preferred_tools": ["terminal", "docker-compose"],
+  "security_warnings": "Do not include API keys in code or commits."
+}
